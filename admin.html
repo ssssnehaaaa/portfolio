@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farzana Easmin Sneha | Portfolio Admin Console</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23080c14'/><text x='50' y='64' font-size='48' font-family='system-ui,sans-serif' font-weight='700' fill='%2310b981' text-anchor='middle'>FS</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Portfolio Data Module -->
+  <script src="assets/js/portfolio-data.js"></script>
+
+  <style>
+    :root {
+      --bg-primary: #0a0e17;
+      --bg-secondary: #0f1624;
+      --bg-tertiary: #162035;
+      --bg-card: #111827;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(16, 185, 129, 0.4);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-primary: #10b981;
+      --accent-hover: #059669;
+      --accent-glow: rgba(16, 185, 129, 0.18);
+      --accent-gold: #f59e0b;
+      --accent-red: #ef4444;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Auth Gate Screen */
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 23, 0.95);
+      backdrop-filter: blur(16px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--accent-primary);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      margin-bottom: 1.25rem;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+    }
+    .auth-title {
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .auth-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    /* Admin Navbar */
+    .admin-navbar {
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 1.5rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--accent-glow);
+      color: var(--accent-primary);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-weight: 700;
+    }
+    .admin-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Layout & Sidebar */
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      flex-grow: 1;
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      gap: 1.75rem;
+    }
+    .admin-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+    .tab-btn.active {
+      background: var(--accent-glow);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: var(--accent-primary);
+    }
+
+    /* Content Panels */
+    .admin-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      min-height: 600px;
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .panel-title {
+      font-size: 1.4rem;
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+    .panel-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--accent-red);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .btn-danger:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-group.col-full {
+      grid-column: span 2;
+    }
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .form-control {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Cards in Admin */
+    .item-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color 0.2s ease;
+    }
+    .item-card:hover {
+      border-color: var(--border-hover);
+    }
+    .item-info h4 {
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+    .item-info p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+    .item-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .item-tag {
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      background: var(--bg-tertiary);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      color: var(--accent-primary);
+      border: 1px solid var(--border-color);
+    }
+    .item-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    /* Empty States */
+    .empty-state {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+    }
+    .empty-state svg {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .empty-state h3 {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+    .empty-state p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto 1.25rem;
+    }
+
+    /* Modal Form for Add/Edit */
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .admin-modal.open {
+      display: flex;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      max-width: 620px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2rem;
+    }
+
+    /* Toast */
+    .admin-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-primary);
+      padding: 0.8rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 3000;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+    .admin-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 850px) {
+      .admin-layout { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.col-full { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password Authentication Gate -->
+  <div class="auth-overlay" id="authGate">
+    <div class="auth-card">
+      <div class="auth-badge">FS</div>
+      <h2 class="auth-title" id="authTitle">Farzana's Admin Console</h2>
+      <p class="auth-subtitle" id="authSubtitle">Please enter your password to manage your portfolio.</p>
+
+      <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <input type="password" id="authPassword" class="form-control" placeholder="Enter Admin Password" required autofocus style="text-align: center; font-size: 1.05rem; letter-spacing: 0.1em;">
+        </div>
+        <button type="submit" class="btn btn-primary w-100" style="padding: 0.75rem;">
+          <span id="authBtnText">Unlock Dashboard</span>
+        </button>
+      </form>
+      <p id="authError" style="color: var(--accent-red); font-size: 0.8rem; margin-top: 0.75rem; display: none;"></p>
+    </div>
+  </div>
+
+  <!-- Admin Top Navbar -->
+  <header class="admin-navbar">
+    <div class="admin-brand">
+      <span class="auth-badge" style="width: 32px; height: 32px; font-size: 0.85rem; margin-bottom: 0;">FS</span>
+      <span>Farzana Easmin Sneha</span>
+      <span class="brand-tag">Portfolio Admin</span>
+    </div>
+    <div class="admin-nav-actions">
+      <a href="index.html" target="_blank" class="btn btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        <span>View Live Site</span>
+      </a>
+      <button class="btn btn-danger btn-sm" onclick="handleLogout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Admin Workspace -->
+  <div class="admin-layout">
+    <!-- Sidebar Tabs -->
+    <aside class="admin-sidebar">
+      <button class="tab-btn active" onclick="switchTab('projectsTab')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Projects Manager</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('certsTab')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        <span>Certificates &amp; Awards</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('profileTab')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile &amp; Academics</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('skillsTab')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>Skills &amp; Experience</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('publishTab')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Publish &amp; Export</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab('securityTab')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Admin Password</span>
+      </button>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-content">
+
+      <!-- 1. PROJECTS TAB -->
+      <section id="projectsTab" class="tab-pane active">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Projects Manager</h2>
+            <p class="panel-desc">Add real projects as you build them. Zero dummy projects are displayed.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openProjectModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add New Project</span>
+          </button>
+        </div>
+
+        <div id="projectsListContainer"></div>
+      </section>
+
+      <!-- 2. CERTIFICATES TAB -->
+      <section id="certsTab" class="tab-pane">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Certificates &amp; Hackathons</h2>
+            <p class="panel-desc">Manage verified credentials, events, and scanned certificates.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openCertModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Certificate</span>
+          </button>
+        </div>
+
+        <div id="certsListContainer"></div>
+      </section>
+
+      <!-- 3. PROFILE & ACADEMICS TAB -->
+      <section id="profileTab" class="tab-pane">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Profile &amp; Academic Pathway</h2>
+            <p class="panel-desc">Update your headline, status badge, CGPA/GPA, and social links.</p>
+          </div>
+          <button class="btn btn-primary" onclick="saveProfileChanges()">Save Profile</button>
+        </div>
+
+        <form id="profileForm" onsubmit="event.preventDefault(); saveProfileChanges();">
+          <div class="form-grid">
+            <div class="form-group col-full">
+              <label class="form-label">Status Availability Badge</label>
+              <input type="text" id="profStatusBadge" class="form-control">
+            </div>
+            <div class="form-group col-full">
+              <label class="form-label">Hero Headline Bio</label>
+              <textarea id="profBioHeadline" rows="2" class="form-control"></textarea>
+            </div>
+            <div class="form-group col-full">
+              <label class="form-label">Secondary Bio Description</label>
+              <textarea id="profBioDesc" rows="3" class="form-control"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">DIU Degree Title</label>
+              <input type="text" id="profDiuDegree" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">DIU CGPA</label>
+              <input type="text" id="profDiuCgpa" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">DCC HSC Degree</label>
+              <input type="text" id="profDccDegree" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">DCC HSC GPA</label>
+              <input type="text" id="profDccGpa" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="profEmail" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">GitHub URL</label>
+              <input type="url" id="profGithub" class="form-control">
+            </div>
+            <div class="form-group col-full">
+              <label class="form-label">LinkedIn URL</label>
+              <input type="url" id="profLinkedin" class="form-control">
+            </div>
+            <div class="form-group col-full">
+              <label class="form-label">Location</label>
+              <input type="text" id="profLocation" class="form-control">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Save All Profile Changes</button>
+        </form>
+      </section>
+
+      <!-- 4. SKILLS & EXPERIENCE TAB -->
+      <section id="skillsTab" class="tab-pane">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Skills &amp; Industry Experience</h2>
+            <p class="panel-desc">Manage your competencies, languages, and Khobora Khobor role.</p>
+          </div>
+          <button class="btn btn-primary" onclick="saveExperienceChanges()">Save Changes</button>
+        </div>
+
+        <form id="expForm" onsubmit="event.preventDefault(); saveExperienceChanges();">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Role Title</label>
+              <input type="text" id="expRole" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company / Organization</label>
+              <input type="text" id="expCompany" class="form-control">
+            </div>
+            <div class="form-group col-full">
+              <label class="form-label">Company URL</label>
+              <input type="url" id="expUrl" class="form-control">
+            </div>
+            <div class="form-group col-full">
+              <label class="form-label">Role Description</label>
+              <textarea id="expDesc" rows="3" class="form-control"></textarea>
+            </div>
+            <div class="form-group col-full">
+              <label class="form-label">Tags (comma-separated)</label>
+              <input type="text" id="expTags" class="form-control" placeholder="Digital Marketing, Content Planning, Analytics">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Experience Details</button>
+        </form>
+      </section>
+
+      <!-- 5. PUBLISH & EXPORT TAB -->
+      <section id="publishTab" class="tab-pane">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Publish &amp; Synchronize</h2>
+            <p class="panel-desc">Your changes update your device instantly. Use these tools to sync to GitHub Pages.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <div class="item-card" style="align-items: center;">
+            <div>
+              <h4>1. Instant Local Preview</h4>
+              <p>Your portfolio is currently reading live from your saved changes in real time.</p>
+            </div>
+            <a href="index.html" target="_blank" class="btn btn-primary">Open Portfolio</a>
+          </div>
+
+          <div class="item-card" style="align-items: center;">
+            <div>
+              <h4>2. Download Updated Data File</h4>
+              <p>Download your updated <code>portfolio-data.js</code> to upload to your GitHub repository.</p>
+            </div>
+            <button class="btn btn-secondary" onclick="downloadDataFile()">Download portfolio-data.js</button>
+          </div>
+
+          <div class="item-card" style="align-items: center;">
+            <div>
+              <h4>3. Reset to Verified Baseline</h4>
+              <p>Reset all data back to the clean baseline with your 4 verified certificates.</p>
+            </div>
+            <button class="btn btn-danger" onclick="handleResetData()">Reset Data</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SECURITY TAB -->
+      <section id="securityTab" class="tab-pane">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Change Admin Password</h2>
+            <p class="panel-desc">Set a strong custom password to protect your admin dashboard.</p>
+          </div>
+        </div>
+
+        <form id="changePwdForm" onsubmit="handleChangePassword(event)" style="max-width: 480px;">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label">Current Password</label>
+            <input type="password" id="currPwd" class="form-control" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label class="form-label">New Strong Password</label>
+            <input type="password" id="newPwd" class="form-control" required minlength="4">
+          </div>
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label class="form-label">Confirm New Password</label>
+            <input type="password" id="confirmNewPwd" class="form-control" required minlength="4">
+          </div>
+          <button type="submit" class="btn btn-primary">Update Admin Password</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- PROJECT ADD/EDIT MODAL -->
+  <div class="admin-modal" id="projectModal">
+    <div class="modal-box">
+      <div class="panel-header">
+        <h3 class="panel-title" id="projModalTitle">Add Real Project</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeProjectModal()">✕</button>
+      </div>
+      <form id="projectForm" onsubmit="handleProjectSubmit(event)">
+        <input type="hidden" id="projEditId">
+        <div class="form-grid">
+          <div class="form-group col-full">
+            <label class="form-label">Project Title *</label>
+            <input type="text" id="projTitle" class="form-control" placeholder="e.g. AquaVision AI" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category *</label>
+            <select id="projCategory" class="form-control">
+              <option value="ai">AI &amp; Machine Learning</option>
+              <option value="c-cpp">C / C++ Systems</option>
+              <option value="web">Web Development</option>
+              <option value="robotics">Robotics &amp; Embedded</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status Tag</label>
+            <select id="projStatus" class="form-control">
+              <option value="Completed">Completed</option>
+              <option value="In Development">In Development</option>
+              <option value="Live Project">Live Project</option>
+              <option value="Research Prototype">Research Prototype</option>
+            </select>
+          </div>
+          <div class="form-group col-full">
+            <label class="form-label">Short Description / Problem Statement *</label>
+            <textarea id="projDesc" rows="3" class="form-control" placeholder="Describe the problem, architecture, and real-world results..." required></textarea>
+          </div>
+          <div class="form-group col-full">
+            <label class="form-label">Key Features / Achievements (1-2 lines)</label>
+            <textarea id="projFeatures" rows="2" class="form-control" placeholder="• Accuracy rate or performance benchmark&#10;• Core technical innovation"></textarea>
+          </div>
+          <div class="form-group col-full">
+            <label class="form-label">Tech Stack (comma-separated) *</label>
+            <input type="text" id="projTech" class="form-control" placeholder="e.g. Python, PyTorch, OpenCV, ResNet50" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">GitHub Repo URL</label>
+            <input type="url" id="projGithub" class="form-control" placeholder="https://github.com/ssssnehaaaa/repo">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Live Demo URL (optional)</label>
+            <input type="url" id="projDemo" class="form-control" placeholder="https://...">
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeProjectModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CERTIFICATE ADD/EDIT MODAL -->
+  <div class="admin-modal" id="certModal">
+    <div class="modal-box">
+      <div class="panel-header">
+        <h3 class="panel-title" id="certModalTitle">Add Certificate</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeCertModal()">✕</button>
+      </div>
+      <form id="certForm" onsubmit="handleCertSubmit(event)">
+        <input type="hidden" id="certEditId">
+        <div class="form-grid">
+          <div class="form-group col-full">
+            <label class="form-label">Certificate Title *</label>
+            <input type="text" id="certTitle" class="form-control" placeholder="e.g. AI Innovation Hackathon 2026" required>
+          </div>
+          <div class="form-group col-full">
+            <label class="form-label">Issuer / Organization *</label>
+            <input type="text" id="certIssuer" class="form-control" placeholder="e.g. Department of CSE, Daffodil International University" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Event Date / Year *</label>
+            <input type="text" id="certDate" class="form-control" placeholder="e.g. 2026 or July 12-14, 2026" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Event Tag Pill</label>
+            <input type="text" id="certTag" class="form-control" placeholder="e.g. AI Hackathon 2026">
+          </div>
+          <div class="form-group col-full">
+            <label class="form-label">Certificate Image Path</label>
+            <input type="text" id="certImg" class="form-control" placeholder="assets/images/your-cert.jpg">
+          </div>
+          <div class="form-group col-full">
+            <label class="form-label">Description / Recognition Text</label>
+            <textarea id="certDesc" rows="3" class="form-control" placeholder="Awarded in recognition of..."></textarea>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeCertModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Certificate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="admin-toast" id="adminToast">Action completed successfully</div>
+
+  <!-- Admin Interactive Script -->
+  <script>
+    let appData = getPortfolioData();
+
+    // Initial Auth State
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAuthState();
+      renderProjectsList();
+      renderCertsList();
+      populateProfileForm();
+      populateExperienceForm();
+    });
+
+    /* ==========================================================================
+       AUTH & PASSWORD MANAGEMENT
+       ========================================================================== */
+    function checkAuthState() {
+      const storedHash = localStorage.getItem('sneha_admin_pwd_hash');
+      const isUnlocked = sessionStorage.getItem('sneha_admin_unlocked');
+
+      if (!storedHash) {
+        // First-time setup: prompt user to decide their strong password!
+        document.getElementById('authTitle').textContent = "Welcome Farzana! Create Password";
+        document.getElementById('authSubtitle').textContent = "Set your own strong password to secure your admin console.";
+        document.getElementById('authPassword').placeholder = "Choose a Strong Password";
+        document.getElementById('authBtnText').textContent = "Set Password & Enter";
+        document.getElementById('authGate').style.display = 'flex';
+      } else if (isUnlocked === 'true') {
+        document.getElementById('authGate').style.display = 'none';
+      } else {
+        document.getElementById('authTitle').textContent = "Farzana's Admin Console";
+        document.getElementById('authSubtitle').textContent = "Enter your password to manage your portfolio.";
+        document.getElementById('authPassword').placeholder = "Enter Admin Password";
+        document.getElementById('authBtnText').textContent = "Unlock Dashboard";
+        document.getElementById('authGate').style.display = 'flex';
+      }
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('authPassword').value;
+      const errorEl = document.getElementById('authError');
+      const storedHash = localStorage.getItem('sneha_admin_pwd_hash');
+
+      if (!storedHash) {
+        // Set new password chosen by Farzana
+        const hash = await hashPassword(pwd);
+        localStorage.setItem('sneha_admin_pwd_hash', hash);
+        sessionStorage.setItem('sneha_admin_unlocked', 'true');
+        document.getElementById('authGate').style.display = 'none';
+        showToast("Password set successfully! Welcome to your dashboard.");
+      } else {
+        // Verify password
+        const hash = await hashPassword(pwd);
+        if (hash === storedHash) {
+          sessionStorage.setItem('sneha_admin_unlocked', 'true');
+          document.getElementById('authGate').style.display = 'none';
+          showToast("Dashboard unlocked!");
+        } else {
+          errorEl.textContent = "Incorrect password. Please try again.";
+          errorEl.style.display = 'block';
+        }
+      }
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem('sneha_admin_unlocked');
+      location.reload();
+    }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const curr = document.getElementById('currPwd').value;
+      const newP = document.getElementById('newPwd').value;
+      const conf = document.getElementById('confirmNewPwd').value;
+
+      const storedHash = localStorage.getItem('sneha_admin_pwd_hash');
+      const currHash = await hashPassword(curr);
+
+      if (storedHash && currHash !== storedHash) {
+        alert("Current password does not match.");
+        return;
+      }
+      if (newP !== conf) {
+        alert("New passwords do not match.");
+        return;
+      }
+
+      const newHash = await hashPassword(newP);
+      localStorage.setItem('sneha_admin_pwd_hash', newHash);
+      showToast("Admin password successfully updated!");
+      document.getElementById('changePwdForm').reset();
+    }
+
+    async function hashPassword(str) {
+      const buffer = new TextEncoder().encode(str + "_sneha_secure_salt_2026");
+      const hashBuffer = await crypto.subtle.digest("SHA-256", buffer);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    /* ==========================================================================
+       TAB NAVIGATION
+       ========================================================================== */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+
+      event.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    /* ==========================================================================
+       PROJECTS CRUD
+       ========================================================================== */
+    function renderProjectsList() {
+      const container = document.getElementById('projectsListContainer');
+      const projects = appData.projects || [];
+
+      if (projects.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 12h10M7 8h10M7 16h6"/></svg>
+            <h3>Zero Fake Projects</h3>
+            <p>Your portfolio is currently clean with no dummy projects. Whenever you finish a real project, click "Add New Project" above to publish it!</p>
+            <button class="btn btn-primary" onclick="openProjectModal()">+ Add Your First Project</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = projects.map((p, idx) => `
+        <div class="item-card">
+          <div class="item-info">
+            <h4>${escapeHtml(p.title)} <span style="font-size: 0.75rem; color: var(--accent-primary); font-weight: 500;">[${escapeHtml(p.status || 'Active')}]</span></h4>
+            <p>${escapeHtml(p.desc)}</p>
+            <div class="item-tags">
+              <span class="item-tag">${escapeHtml(p.category)}</span>
+              ${(p.tech || []).map(t => `<span class="item-tag">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-secondary btn-sm" onclick="editProject(${idx})">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProject(${idx})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProjectModal(editIndex = -1) {
+      const modal = document.getElementById('projectModal');
+      const form = document.getElementById('projectForm');
+      form.reset();
+
+      if (editIndex >= 0) {
+        const p = appData.projects[editIndex];
+        document.getElementById('projModalTitle').textContent = "Edit Project";
+        document.getElementById('projEditId').value = editIndex;
+        document.getElementById('projTitle').value = p.title || '';
+        document.getElementById('projCategory').value = p.category || 'ai';
+        document.getElementById('projStatus').value = p.status || 'Completed';
+        document.getElementById('projDesc').value = p.desc || '';
+        document.getElementById('projFeatures').value = (p.features || []).join('\n');
+        document.getElementById('projTech').value = (p.tech || []).join(', ');
+        document.getElementById('projGithub').value = p.github || '';
+        document.getElementById('projDemo').value = p.demo || '';
+      } else {
+        document.getElementById('projModalTitle').textContent = "Add Real Project";
+        document.getElementById('projEditId').value = -1;
+      }
+      modal.classList.add('open');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('projectModal').classList.remove('open');
+    }
+
+    function handleProjectSubmit(e) {
+      e.preventDefault();
+      const editId = parseInt(document.getElementById('projEditId').value);
+      const title = document.getElementById('projTitle').value.trim();
+      const category = document.getElementById('projCategory').value;
+      const status = document.getElementById('projStatus').value;
+      const desc = document.getElementById('projDesc').value.trim();
+      const featuresRaw = document.getElementById('projFeatures').value.trim();
+      const techRaw = document.getElementById('projTech').value.trim();
+      const github = document.getElementById('projGithub').value.trim();
+      const demo = document.getElementById('projDemo').value.trim();
+
+      const newProject = {
+        id: editId >= 0 ? appData.projects[editId].id : 'proj-' + Date.now(),
+        title,
+        category,
+        status,
+        desc,
+        features: featuresRaw ? featuresRaw.split('\n').filter(Boolean) : [],
+        tech: techRaw.split(',').map(s => s.trim()).filter(Boolean),
+        github,
+        demo
+      };
+
+      if (!appData.projects) appData.projects = [];
+
+      if (editId >= 0) {
+        appData.projects[editId] = newProject;
+        showToast(`Updated project: "${title}"`);
+      } else {
+        appData.projects.unshift(newProject);
+        showToast(`Added project: "${title}"`);
+      }
+
+      savePortfolioData(appData);
+      renderProjectsList();
+      closeProjectModal();
+    }
+
+    function editProject(idx) {
+      openProjectModal(idx);
+    }
+
+    function deleteProject(idx) {
+      const p = appData.projects[idx];
+      if (confirm(`Are you sure you want to delete "${p.title}"?`)) {
+        appData.projects.splice(idx, 1);
+        savePortfolioData(appData);
+        renderProjectsList();
+        showToast("Project deleted.");
+      }
+    }
+
+    /* ==========================================================================
+       CERTIFICATES CRUD
+       ========================================================================== */
+    function renderCertsList() {
+      const container = document.getElementById('certsListContainer');
+      const certs = appData.certificates || [];
+
+      container.innerHTML = certs.map((c, idx) => `
+        <div class="item-card">
+          <div class="item-info">
+            <h4>${escapeHtml(c.title)}</h4>
+            <p><strong>${escapeHtml(c.issuer)}</strong> · <span style="color: var(--accent-gold);">${escapeHtml(c.date)}</span></p>
+            <p>${escapeHtml(c.desc || '')}</p>
+            <div class="item-tags">
+              <span class="item-tag">${escapeHtml(c.tag || 'Credential')}</span>
+              ${c.img ? `<span class="item-tag" style="color: #38bdf8;">Image: ${escapeHtml(c.img)}</span>` : ''}
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="btn btn-secondary btn-sm" onclick="editCert(${idx})">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteCert(${idx})">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCertModal(editIndex = -1) {
+      const modal = document.getElementById('certModal');
+      const form = document.getElementById('certForm');
+      form.reset();
+
+      if (editIndex >= 0) {
+        const c = appData.certificates[editIndex];
+        document.getElementById('certModalTitle').textContent = "Edit Certificate";
+        document.getElementById('certEditId').value = editIndex;
+        document.getElementById('certTitle').value = c.title || '';
+        document.getElementById('certIssuer').value = c.issuer || '';
+        document.getElementById('certDate').value = c.date || '';
+        document.getElementById('certTag').value = c.tag || '';
+        document.getElementById('certImg').value = c.img || '';
+        document.getElementById('certDesc').value = c.desc || '';
+      } else {
+        document.getElementById('certModalTitle').textContent = "Add Certificate";
+        document.getElementById('certEditId').value = -1;
+      }
+      modal.classList.add('open');
+    }
+
+    function closeCertModal() {
+      document.getElementById('certModal').classList.remove('open');
+    }
+
+    function handleCertSubmit(e) {
+      e.preventDefault();
+      const editId = parseInt(document.getElementById('certEditId').value);
+      const title = document.getElementById('certTitle').value.trim();
+      const issuer = document.getElementById('certIssuer').value.trim();
+      const date = document.getElementById('certDate').value.trim();
+      const tag = document.getElementById('certTag').value.trim();
+      const img = document.getElementById('certImg').value.trim();
+      const desc = document.getElementById('certDesc').value.trim();
+
+      const newCert = {
+        id: editId >= 0 ? appData.certificates[editId].id : 'cert-' + Date.now(),
+        title,
+        issuer,
+        date,
+        tag: tag || 'Credential',
+        img: img || 'assets/images/cert-ai-hackathon-2026.jpg',
+        desc
+      };
+
+      if (!appData.certificates) appData.certificates = [];
+
+      if (editId >= 0) {
+        appData.certificates[editId] = newCert;
+        showToast(`Updated certificate: "${title}"`);
+      } else {
+        appData.certificates.push(newCert);
+        showToast(`Added certificate: "${title}"`);
+      }
+
+      savePortfolioData(appData);
+      renderCertsList();
+      closeCertModal();
+    }
+
+    function editCert(idx) {
+      openCertModal(idx);
+    }
+
+    function deleteCert(idx) {
+      const c = appData.certificates[idx];
+      if (confirm(`Are you sure you want to delete "${c.title}"?`)) {
+        appData.certificates.splice(idx, 1);
+        savePortfolioData(appData);
+        renderCertsList();
+        showToast("Certificate deleted.");
+      }
+    }
+
+    /* ==========================================================================
+       PROFILE & EXPERIENCE
+       ========================================================================== */
+    function populateProfileForm() {
+      const prof = appData.profile || {};
+      const diu = appData.academics?.diu || {};
+      const dcc = appData.academics?.dcc || {};
+
+      document.getElementById('profStatusBadge').value = prof.statusBadge || '';
+      document.getElementById('profBioHeadline').value = prof.bioHeadline || '';
+      document.getElementById('profBioDesc').value = prof.bioDescription || '';
+      document.getElementById('profDiuDegree').value = diu.degree || '';
+      document.getElementById('profDiuCgpa').value = diu.cgpa || '';
+      document.getElementById('profDccDegree').value = dcc.degree || '';
+      document.getElementById('profDccGpa').value = dcc.gpa || '';
+      document.getElementById('profEmail').value = prof.email || '';
+      document.getElementById('profGithub').value = prof.github || '';
+      document.getElementById('profLinkedin').value = prof.linkedin || '';
+      document.getElementById('profLocation').value = prof.location || '';
+    }
+
+    function saveProfileChanges() {
+      if (!appData.profile) appData.profile = {};
+      if (!appData.academics) appData.academics = { diu: {}, dcc: {} };
+
+      appData.profile.statusBadge = document.getElementById('profStatusBadge').value.trim();
+      appData.profile.bioHeadline = document.getElementById('profBioHeadline').value.trim();
+      appData.profile.bioDescription = document.getElementById('profBioDesc').value.trim();
+      appData.academics.diu.degree = document.getElementById('profDiuDegree').value.trim();
+      appData.academics.diu.cgpa = document.getElementById('profDiuCgpa').value.trim();
+      appData.academics.dcc.degree = document.getElementById('profDccDegree').value.trim();
+      appData.academics.dcc.gpa = document.getElementById('profDccGpa').value.trim();
+      appData.profile.email = document.getElementById('profEmail').value.trim();
+      appData.profile.github = document.getElementById('profGithub').value.trim();
+      appData.profile.linkedin = document.getElementById('profLinkedin').value.trim();
+      appData.profile.location = document.getElementById('profLocation').value.trim();
+
+      savePortfolioData(appData);
+      showToast("Profile & Academic details saved successfully!");
+    }
+
+    function populateExperienceForm() {
+      const exp = appData.experience || {};
+      document.getElementById('expRole').value = exp.role || '';
+      document.getElementById('expCompany').value = exp.company || '';
+      document.getElementById('expUrl').value = exp.url || '';
+      document.getElementById('expDesc').value = exp.desc || '';
+      document.getElementById('expTags').value = (exp.tags || []).join(', ');
+    }
+
+    function saveExperienceChanges() {
+      if (!appData.experience) appData.experience = {};
+      appData.experience.role = document.getElementById('expRole').value.trim();
+      appData.experience.company = document.getElementById('expCompany').value.trim();
+      appData.experience.url = document.getElementById('expUrl').value.trim();
+      appData.experience.desc = document.getElementById('expDesc').value.trim();
+      appData.experience.tags = document.getElementById('expTags').value.split(',').map(s => s.trim()).filter(Boolean);
+
+      savePortfolioData(appData);
+      showToast("Experience details saved successfully!");
+    }
+
+    /* ==========================================================================
+       PUBLISH & EXPORT
+       ========================================================================== */
+    function downloadDataFile() {
+      const fileContent = "/**\n * Farzana Easmin Sneha — Portfolio Data\n * Generated automatically from Admin Console\n */\n\nconst DEFAULT_PORTFOLIO_DATA = " + JSON.stringify(appData, null, 2) + ";\n\nfunction getPortfolioData() {\n  try {\n    const stored = localStorage.getItem('sneha_portfolio_data');\n    if (stored) return JSON.parse(stored);\n  } catch (e) {}\n  return DEFAULT_PORTFOLIO_DATA;\n}\n\nfunction savePortfolioData(data) {\n  localStorage.setItem('sneha_portfolio_data', JSON.stringify(data));\n}\n";
+      
+      const blob = new Blob([fileContent], { type: "text/javascript" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "portfolio-data.js";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("Downloaded portfolio-data.js! You can upload it to GitHub.");
+    }
+
+    function handleResetData() {
+      if (confirm("Reset all data to baseline with zero fake projects and your 4 verified certificates?")) {
+        appData = resetPortfolioData();
+        renderProjectsList();
+        renderCertsList();
+        populateProfileForm();
+        populateExperienceForm();
+        showToast("Data reset to verified baseline.");
+      }
+    }
+
+    /* Helpers */
+    function showToast(msg) {
+      const toast = document.getElementById('adminToast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+  </script>
+</body>
+</html>

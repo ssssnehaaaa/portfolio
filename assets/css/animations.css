@@ -1,0 +1,284 @@
+
+/* ==========================================================================
+   LIVE MOTION LAYER — scroll story for certificates + gentle page life
+   ========================================================================== */
+
+/* body used to be a scroll container (overflow-x:hidden), which silently breaks
+   position:sticky. 'clip' hides sideways overflow without that side effect. */
+body { overflow-x: clip; }
+
+/* Reading progress */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+  transform: scaleX(0); transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-cyan));
+  z-index: 1000; pointer-events: none;
+}
+.site-header.is-scrolled { box-shadow: 0 12px 30px -20px rgba(0, 0, 0, 0.6); }
+
+/* Hero: two slow-drifting glows behind the content */
+.hero-section { overflow: hidden; }
+.hero-section::before,
+.hero-section::after {
+  content: ''; position: absolute; border-radius: 50%;
+  filter: blur(70px); pointer-events: none; z-index: 0;
+}
+.hero-section::before {
+  width: 420px; height: 420px; top: -130px; left: -100px;
+  background: var(--accent-primary-glow);
+  animation: lvDriftA 18s ease-in-out infinite alternate;
+}
+.hero-section::after {
+  width: 360px; height: 360px; right: -90px; bottom: -110px;
+  background: rgba(6, 182, 212, 0.12);
+  animation: lvDriftB 22s ease-in-out infinite alternate;
+}
+.hero-grid { position: relative; z-index: 1; }
+@keyframes lvDriftA { to { transform: translate(80px, 60px) scale(1.15); } }
+@keyframes lvDriftB { to { transform: translate(-70px, -50px) scale(1.1); } }
+
+/* Reveal on scroll (classes are removed again after the animation,
+   so card hover effects keep working) */
+.lv-on .lv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--lv-d, 0s),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--lv-d, 0s);
+}
+.lv-on .lv.lv-left { transform: translateX(-44px); }
+.lv-on .lv.lv-right { transform: translateX(44px); }
+.lv-on .lv.lv-zoom { transform: scale(0.94) translateY(14px); }
+.lv-on .lv.lv-in { opacity: 1; transform: none; }
+
+/* Chips / tags / pills pop in one after another */
+.lv-on .pop-wait > * { opacity: 0; }
+.lv-on .pop-go > * {
+  opacity: 1;
+  animation: lvPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+@keyframes lvPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.85); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   CERTIFICATE SCROLL STORY
+   Left: short description. Right: certificates slide in one by one.
+   -------------------------------------------------------------------------- */
+.cert-story-on .certifications-grid { display: none; }
+
+.cert-story {
+  --cs-top: 80px;
+  position: relative;
+  height: calc(var(--cs-n) * 88vh);
+  height: calc(var(--cs-n) * 88svh);
+}
+.cs-stage {
+  position: sticky;
+  top: var(--cs-top);
+  height: calc(100vh - var(--cs-top) - 1.5rem);
+  height: calc(100svh - var(--cs-top) - 1.5rem);
+  min-height: 440px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+/* ---- left: text ---- */
+.cs-text { display: flex; flex-direction: column; gap: 1.75rem; position: relative; z-index: 2; }
+.cs-copy { display: grid; }
+.cs-item {
+  grid-area: 1 / 1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem;
+  visibility: hidden; pointer-events: none;
+  transition: visibility 0s 0.5s;
+}
+.cs-item.is-active { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.cs-item > * {
+  opacity: 0; transform: translateY(22px);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cs-item.is-past > * { transform: translateY(-22px); }
+.cs-item.is-active > * {
+  opacity: 1; transform: none;
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cs-item.is-active > :nth-child(1) { transition-delay: 0.10s; }
+.cs-item.is-active > :nth-child(2) { transition-delay: 0.16s; }
+.cs-item.is-active > :nth-child(3) { transition-delay: 0.22s; }
+.cs-item.is-active > :nth-child(4) { transition-delay: 0.28s; }
+.cs-item.is-active > :nth-child(5) { transition-delay: 0.34s; }
+.cs-item.is-active > :nth-child(6) { transition-delay: 0.40s; }
+
+.cs-pill {
+  font-size: 0.76rem; font-weight: 700; letter-spacing: 0.02em;
+  padding: 0.22rem 0.7rem; border-radius: var(--radius-full);
+  color: var(--accent-gold); background: var(--accent-gold-glow);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.cs-date { font-size: 0.86rem; font-weight: 600; color: var(--text-muted); }
+.cs-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+  line-height: 1.2; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.cs-issuer { font-size: 0.92rem; color: var(--text-secondary); max-width: 48ch; }
+.cs-desc { font-size: 0.98rem; line-height: 1.7; color: var(--text-secondary); max-width: 46ch; margin-top: 0.3rem; }
+.cs-open { margin-top: 0.9rem; }
+
+.cs-nav { display: flex; align-items: center; gap: 0.5rem; }
+.cs-dots { display: flex; align-items: center; gap: 0.35rem; }
+.cs-dot {
+  width: 26px; height: 22px; padding: 0;
+  border: 8px solid transparent; border-left: 0; border-right: 0;
+  background: var(--card-border); background-clip: padding-box;
+  border-radius: var(--radius-full); cursor: pointer;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+}
+.cs-dot:hover { background-color: var(--text-muted); background-clip: padding-box; }
+.cs-dot[aria-current="true"] { width: 46px; background-color: var(--accent-primary); background-clip: padding-box; }
+.cs-count { margin-left: 0.5rem; font-size: 0.82rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.cs-hint {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.82rem; color: var(--text-muted);
+  transition: opacity 0.4s ease;
+}
+.cs-hint svg { animation: csBob 1.6s ease-in-out infinite; }
+.cs-started .cs-hint { opacity: 0; }
+@keyframes csBob { 50% { transform: translateY(4px); } }
+
+/* ---- right: certificates ---- */
+.cs-visual { position: relative; height: 100%; min-height: 0; }
+.cs-glow {
+  position: absolute; inset: 10% 4%; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--accent-primary-glow), transparent 72%);
+  filter: blur(26px); pointer-events: none;
+  animation: csPulse 6s ease-in-out infinite;
+}
+@keyframes csPulse { 50% { transform: scale(1.08); opacity: 0.75; } }
+
+.cs-card {
+  position: absolute; left: 50%; top: 50%;
+  height: min(84%, 440px); aspect-ratio: 1.42 / 1; max-width: 100%;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  opacity: 0; transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+.cs-card:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 6px; border-radius: var(--radius-md); }
+.cs-card-inner {
+  position: relative; display: block; width: 100%; height: 100%;
+  border-radius: var(--radius-md); overflow: hidden; background: #000;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.65);
+  transition: transform 0.25s ease-out, border-color 0.3s ease;
+}
+.cs-card.is-front .cs-card-inner {
+  border-color: var(--card-border-hover);
+  transform: perspective(1000px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+}
+.cs-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cs-card-inner::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.cs-card.is-front .cs-card-inner::after { animation: csGlint 1.3s 0.35s ease forwards; }
+@keyframes csGlint { to { transform: translateX(120%); } }
+
+.cs-zoom {
+  position: absolute; right: 10px; bottom: 10px;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.75rem; font-weight: 600; color: #fff;
+  padding: 0.3rem 0.65rem; border-radius: var(--radius-full);
+  background: rgba(13, 19, 31, 0.82); backdrop-filter: blur(8px);
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.cs-card.is-front:hover .cs-zoom,
+.cs-card.is-front:focus-visible .cs-zoom { opacity: 1; transform: none; }
+
+.cs-fallback { display: none; }
+.cs-card-inner.no-img img { display: none; }
+.cs-card-inner.no-img .cs-fallback {
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  height: 100%; padding: 1.5rem; font-weight: 700; color: var(--text-primary);
+  background: linear-gradient(135deg, var(--bg-elevated), var(--bg-tertiary));
+}
+
+@media (max-width: 768px) {
+  .cs-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(150px, 38%) minmax(0, 1fr);
+    gap: 1rem; align-content: start; min-height: 520px;
+  }
+  .cs-visual { order: -1; }
+  .cs-text { align-self: start; gap: 1.1rem; }
+  .cs-card { height: min(92%, 300px); }
+  .cs-desc {
+    font-size: 0.92rem; line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .cs-open { margin-top: 0.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section::before, .hero-section::after, .cs-glow, .cs-hint svg { animation: none; }
+  .lv-on .lv { opacity: 1; transform: none; transition: none; }
+  .scroll-progress { display: none; }
+}
+
+
+/* ==========================================================================
+   MORE LIFE — small, always-on details
+   ========================================================================== */
+
+/* Header drops in once on load */
+.site-header { animation: lvDrop 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes lvDrop { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+
+/* Name in the hero: slow colour drift */
+.text-gradient {
+  background-size: 220% 220%;
+  animation: lvShine 9s ease-in-out infinite alternate;
+}
+@keyframes lvShine { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+/* Terminal card floats very gently (uses `translate`, so it never fights the entrance animation) */
+.hero-terminal-wrapper {
+  animation: heroEntrance 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both,
+             lvFloat 8s ease-in-out 1.2s infinite;
+}
+@keyframes lvFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+/* Education timeline dots send out a soft ring */
+.marker-dot { animation: lvPing 2.8s ease-out infinite; }
+@keyframes lvPing {
+  0%   { box-shadow: 0 0 10px var(--accent-primary), 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  70%, 100% { box-shadow: 0 0 10px var(--accent-primary), 0 0 0 14px rgba(16, 185, 129, 0); }
+}
+
+/* Back to top */
+.to-top {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 90;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  color: var(--text-primary); background: var(--bg-secondary);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.6);
+  opacity: 0; transform: translateY(14px) scale(0.9); pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, color 0.2s ease;
+}
+.to-top.is-shown { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { color: var(--accent-primary); border-color: var(--accent-primary); }
+.to-top:hover svg { animation: lvNudge 0.7s ease infinite; }
+@keyframes lvNudge { 50% { transform: translateY(-3px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .text-gradient, .hero-terminal-wrapper, .marker-dot, .to-top:hover svg { animation: none; }
+  .hero-terminal-wrapper { animation: heroEntrance 0.01s both; }
+  .lv-on .pop-wait > * { opacity: 1; }
+  .lv-on .pop-go > * { animation: none; }
+}
