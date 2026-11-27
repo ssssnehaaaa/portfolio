@@ -199,14 +199,18 @@ img {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  display: inline-block;
+  color: transparent;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 [data-theme="light"] .text-gradient {
-  background: linear-gradient(135deg, #28121d 10%, #874C62 55%, #1f635b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  background: linear-gradient(135deg, #28121d 0%, #874C62 55%, #165e56 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
 }
 
 .text-emerald {
@@ -558,15 +562,17 @@ img {
 }
 
 .hero-title {
-  font-size: clamp(2.25rem, 4.2vw, 3.4rem);
+  font-size: clamp(1.95rem, 4vw, 3.35rem);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   margin-bottom: 1rem;
-  line-height: 1.14;
+  line-height: 1.2;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .hero-subtitle {
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   color: var(--text-primary);
   font-weight: 400;
   margin-bottom: 0.9rem;
@@ -1805,7 +1811,7 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-   MOBILE RESPONSIVENESS (< 992px, < 768px, < 420px)
+   MOBILE RESPONSIVENESS (< 992px, < 768px, < 440px)
    -------------------------------------------------------------------------- */
 @media (max-width: 992px) {
   .hero-grid {
@@ -1823,16 +1829,15 @@ img {
     display: flex;
   }
 
-  /* Keep compact CV button visible in mobile navbar */
   .header-cv-btn {
-    padding: 0.42rem 0.7rem;
-    font-size: 0.78rem;
+    padding: 0.42rem 0.75rem;
+    font-size: 0.8rem;
     height: 40px;
   }
 
   .container {
-    padding-left: 1.1rem;
-    padding-right: 1.1rem;
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
   }
 
   .section {
@@ -1848,8 +1853,9 @@ img {
   }
 
   .hero-title {
-    font-size: 2.1rem;
-    line-height: 1.18;
+    font-size: clamp(1.75rem, 6.2vw, 2.35rem);
+    line-height: 1.22;
+    letter-spacing: -0.025em;
   }
 
   .hero-subtitle {
@@ -1861,7 +1867,7 @@ img {
     margin-bottom: 1.4rem;
   }
 
-  /* Clean 3-column mobile button bar for LinkedIn, GitHub, Copy Email */
+  /* Keeps LinkedIn, GitHub, and Copy Email on one balanced row */
   .hero-actions {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1871,19 +1877,20 @@ img {
   }
   .hero-actions .btn {
     width: 100%;
-    padding: 0.62rem 0.5rem;
-    font-size: 0.81rem;
+    padding: 0.65rem 0.45rem;
+    font-size: 0.82rem;
     gap: 0.35rem;
   }
   .hero-actions .btn svg {
     width: 14px;
     height: 14px;
+    flex-shrink: 0;
   }
 
   /* Compact Mobile Stats */
   .hero-stats {
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.55rem;
+    gap: 0.6rem;
     padding-top: 1.15rem;
   }
   .stat-number {
@@ -1893,14 +1900,14 @@ img {
     font-size: 0.75rem;
   }
   .stat-label {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     line-height: 1.25;
   }
 
   /* Mobile Code Terminal */
   .terminal-body {
     padding: 0.85rem 0.85rem 0.45rem;
-    font-size: 0.72rem;
+    font-size: 0.73rem;
   }
   .terminal-console {
     padding: 0.65rem 0.85rem;
@@ -1989,7 +1996,7 @@ img {
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 440px) {
   .hide-xs {
     display: none;
   }
@@ -1998,7 +2005,7 @@ img {
     gap: 0.5rem;
   }
   .hero-title {
-    font-size: 1.85rem;
+    font-size: 1.75rem;
   }
   .hero-actions {
     grid-template-columns: 1fr;
