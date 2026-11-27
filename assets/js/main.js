@@ -1,6 +1,6 @@
 /**
- * Farzana Easmin Sneha — Portfolio Interactive Engine
- * Pure Vanilla JavaScript — High Performance, Zero External Dependencies
+- Farzana Easmin Sneha — Portfolio Interactive Engine
+- Pure Vanilla JavaScript — High Performance, Zero External Dependencies
  */
 
 function initAll() {
@@ -10,7 +10,6 @@ function initAll() {
   initTerminalSimulator();
   initProjectFilters();
   initCertModal();
-  initContactForm();
   initScrollSpy();
   initScrollReveal();
   initSpotlightCards();
@@ -25,7 +24,7 @@ if (document.readyState === 'loading') {
 }
 
 /* ==========================================================================
-   1. THEME TOGGLE (Dark / Light Mode)
+1. THEME TOGGLE (Dark / Light Mode)
    ========================================================================== */
 function initThemeToggle() {
   const themeToggle = document.getElementById('themeToggle');
@@ -52,7 +51,7 @@ function initThemeToggle() {
 }
 
 /* ==========================================================================
-   2. MOBILE DRAWER NAVIGATION
+2. MOBILE DRAWER NAVIGATION
    ========================================================================== */
 function initMobileMenu() {
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -85,7 +84,7 @@ function initMobileMenu() {
 }
 
 /* ==========================================================================
-   3. ONE-CLICK EMAIL COPY & TOAST
+3. ONE-CLICK EMAIL COPY & TOAST
    ========================================================================== */
 function initCopyEmail() {
   const copyButtons = document.querySelectorAll('.copy-email-btn');
@@ -133,7 +132,7 @@ function showToast(message) {
 }
 
 /* ==========================================================================
-   4. INTERACTIVE C COMPILER TERMINAL SIMULATOR
+4. INTERACTIVE C COMPILER TERMINAL SIMULATOR
    ========================================================================== */
 function initTerminalSimulator() {
   const runBtn = document.getElementById('runCodeBtn');
@@ -197,7 +196,7 @@ function initTerminalSimulator() {
 }
 
 /* ==========================================================================
-   5. PROJECT CATEGORY FILTERS
+5. PROJECT CATEGORY FILTERS
    ========================================================================== */
 function initProjectFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
@@ -225,7 +224,7 @@ function initProjectFilters() {
 }
 
 /* ==========================================================================
-   6. CERTIFICATE PREVIEW MODAL
+6. CERTIFICATE PREVIEW MODAL
    ========================================================================== */
 function initCertModal() {
   const certModal = document.getElementById('certModal');
@@ -290,17 +289,15 @@ function initCertModal() {
 }
 
 /* ==========================================================================
-   7. SCROLL REVEAL & PROGRESS BAR ANIMATIONS
+7. SCROLL REVEAL & PROGRESS BAR ANIMATIONS
    ========================================================================== */
 function initScrollReveal() {
-  // Animate progress bars
   const fills = document.querySelectorAll('.progress-fill');
   fills.forEach(fill => {
     const targetWidth = fill.getAttribute('data-width') || '85%';
     fill.style.width = targetWidth;
   });
 
-  // Enable smooth progressive reveal without ever hiding content
   document.body.classList.add('js-reveal-active');
   const scrollElements = document.querySelectorAll('.reveal-on-scroll');
 
@@ -321,13 +318,12 @@ function initScrollReveal() {
 }
 
 /* ==========================================================================
-   8. CARD SPOTLIGHT MOUSE-FOLLOW (Bespoke Interactive Micro-Interaction)
+8. CARD SPOTLIGHT MOUSE-FOLLOW
    ========================================================================== */
 function initSpotlightCards() {
   const cards = document.querySelectorAll('.spotlight-card');
   if (!cards.length) return;
 
-  // Only run mouse spotlight on non-touch devices
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     cards.forEach(card => {
       card.addEventListener('mousemove', (e) => {
@@ -342,31 +338,7 @@ function initSpotlightCards() {
 }
 
 /* ==========================================================================
-   9. CONTACT FORM
-   ========================================================================== */
-function initContactForm() {
-  const contactForm = document.getElementById('contactForm');
-  if (!contactForm) return;
-
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById('userName')?.value || '';
-    const email = document.getElementById('userEmail')?.value || '';
-    const subject = document.getElementById('userSubject')?.value || 'AI Engineer Internship / Collaboration';
-    const message = document.getElementById('userMessage')?.value || '';
-
-    const bodyContent = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
-    const mailtoUrl = `mailto:farzanasneha161@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyContent)}`;
-
-    window.location.href = mailtoUrl;
-    showToast('Opening your email client to send message...');
-    contactForm.reset();
-  });
-}
-
-/* ==========================================================================
-   10. SCROLL SPY
+9. SCROLL SPY
    ========================================================================== */
 function initScrollSpy() {
   const sections = document.querySelectorAll('section[id]');
@@ -397,7 +369,7 @@ function initScrollSpy() {
 }
 
 /* ==========================================================================
-   11. DYNAMIC YEAR
+10. DYNAMIC YEAR
    ========================================================================== */
 function initDynamicYear() {
   const yearElement = document.getElementById('currentYear');
@@ -407,7 +379,7 @@ function initDynamicYear() {
 }
 
 /* ==========================================================================
-   12. SILKY SMOOTH ANCHOR SCROLLING
+11. SILKY SMOOTH ANCHOR SCROLLING
    ========================================================================== */
 function initSmoothAnchors() {
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -426,11 +398,10 @@ function initSmoothAnchors() {
         const targetTop = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight;
         window.scrollTo({ top: targetTop, behavior: 'smooth' });
 
-        // Close mobile drawer if open
         const mobileDrawer = document.getElementById('mobileDrawer');
         const mobileBtn = document.getElementById('mobileMenuBtn');
-        if (mobileDrawer && mobileDrawer.classList.contains('active')) {
-          mobileDrawer.classList.remove('active');
+        if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+          mobileDrawer.classList.remove('open');
           if (mobileBtn) {
             mobileBtn.classList.remove('active');
             mobileBtn.setAttribute('aria-expanded', 'false');
