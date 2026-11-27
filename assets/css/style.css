@@ -193,24 +193,42 @@ img {
   padding-right: 1.5rem;
 }
 
-/* Hero Name Gradient — Dark Mode vs High-Contrast Light Mode */
-.text-gradient {
-  background: linear-gradient(135deg, #fdfaf8 15%, #F2D388 60%, #A7D2CB 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  display: inline;
+/* Hero Name Gradient & Character-Split Anti-Overlap Protection */
+html body .hero-title .text-gradient {
+  background: linear-gradient(135deg, #fdfaf8 15%, #F2D388 60%, #A7D2CB 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  display: inline !important;
+  position: static !important;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
-[data-theme="light"] .text-gradient {
+html[data-theme="light"] body .hero-title .text-gradient {
   background: linear-gradient(135deg, #28121d 0%, #874C62 55%, #165e56 100%) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   color: transparent !important;
+}
+
+/* Prevent animations.css / motion.css split-letter spans from overlapping or losing gradient */
+html body .hero-title span,
+html body .hero-title .text-gradient span {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  letter-spacing: inherit !important;
+}
+
+html[data-theme="light"] body .hero-title .text-gradient span {
+  background: none !important;
+  -webkit-text-fill-color: #6b2d47 !important;
+  color: #6b2d47 !important;
 }
 
 .text-emerald {
@@ -564,9 +582,9 @@ img {
 .hero-title {
   font-size: clamp(1.95rem, 4vw, 3.35rem);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   margin-bottom: 1rem;
-  line-height: 1.2;
+  line-height: 1.22;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
