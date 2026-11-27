@@ -11,7 +11,7 @@ body { overflow-x: clip; }
 .scroll-progress {
   position: fixed; top: 0; left: 0; width: 100%; height: 3px;
   transform: scaleX(0); transform-origin: 0 50%;
-  background: linear-gradient(90deg, #874C62 0%, #C98474 35%, #F2D388 70%, #A7D2CB 100%);
+  background: var(--accent-primary);
   box-shadow: 0 0 12px rgba(167, 210, 203, 0.6);
   z-index: 1000; pointer-events: none;
 }
