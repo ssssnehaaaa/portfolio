@@ -108,4 +108,20 @@ a:hover > .roll::after, button:hover > .roll::after, .roll:hover::after { transf
 }
 
 /* gradient text: each split word paints its own copy of the gradient */
-.text-gradient .w > i { background: linear-gradient(135deg, var(--text-primary) 15%, #F2D388 60%, #A7D2CB 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Gradient text: Dark Mode vs High-Contrast Light Mode */
+.text-gradient .w > i {
+  background: linear-gradient(135deg, #fdfaf8 15%, #F2D388 60%, #A7D2CB 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+[data-theme="light"] .text-gradient .w > i {
+  background: linear-gradient(135deg, #28121d 0%, #874C62 55%, #165e56 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
