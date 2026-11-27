@@ -18,20 +18,27 @@
 
   <style>
     :root {
-      --bg-primary: #0a0e17;
-      --bg-secondary: #0f1624;
-      --bg-tertiary: #162035;
-      --bg-card: #111827;
-      --border-color: rgba(255, 255, 255, 0.1);
-      --border-hover: rgba(16, 185, 129, 0.4);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --accent-primary: #10b981;
-      --accent-hover: #059669;
-      --accent-glow: rgba(16, 185, 129, 0.18);
-      --accent-gold: #f59e0b;
-      --accent-red: #ef4444;
+      /* Bespoke Plum Noir Palette (#A7D2CB, #F2D388, #C98474, #874C62) */
+      --bg-primary: #120b10;
+      --bg-secondary: #1a1017;
+      --bg-tertiary: #251722;
+      --bg-card: #1f131c;
+      --border-color: rgba(167, 210, 203, 0.16);
+      --border-hover: rgba(201, 132, 116, 0.55);
+      --text-primary: #fdfaf8;
+      --text-secondary: #d4c2cb;
+      --text-muted: #9c8290;
+      
+      --accent-primary: #A7D2CB;
+      --accent-hover: #8ec3bb;
+      --accent-glow: rgba(167, 210, 203, 0.22);
+      
+      --accent-secondary: #C98474;
+      --accent-secondary-hover: #b87161;
+      --accent-gold: #F2D388;
+      --accent-plum: #874C62;
+      --accent-red: #e06c75;
+      
       --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --radius-sm: 8px;
@@ -235,11 +242,11 @@
       transition: all 0.2s ease;
     }
     .btn-primary {
-      background: var(--accent-primary);
+      background: linear-gradient(135deg, #C98474, #874C62);
       color: #ffffff;
     }
     .btn-primary:hover {
-      background: var(--accent-hover);
+      background: linear-gradient(135deg, #d48e7f, #995570);
     }
     .btn-secondary {
       background: var(--bg-tertiary);
@@ -585,12 +592,37 @@
 
       <!-- 4. SKILLS & EXPERIENCE TAB -->
       <section id="skillsTab" class="tab-pane">
-        <div class="panel-header">
+        <!-- Part A: Technical & Professional Skills Manager -->
+        <div class="panel-header" style="margin-bottom: 1.25rem;">
           <div>
-            <h2 class="panel-title">Skills &amp; Industry Experience</h2>
-            <p class="panel-desc">Manage your competencies, languages, and Khobora Khobor role.</p>
+            <h2 class="panel-title">Technical &amp; Professional Skills</h2>
+            <p class="panel-desc">Add, edit, or delete skills across Core Engineering, AI, Web, Languages, and Mindset.</p>
           </div>
-          <button class="btn btn-primary" onclick="saveExperienceChanges()">Save Changes</button>
+          <button class="btn btn-primary" onclick="openSkillModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add New Skill</span>
+          </button>
+        </div>
+
+        <!-- Skills Filter Tabs -->
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+          <button class="btn btn-secondary btn-sm" id="skillCatBtn-all" onclick="filterSkillAdminCategory('all')">All Categories</button>
+          <button class="btn btn-secondary btn-sm" id="skillCatBtn-core" onclick="filterSkillAdminCategory('core')">Core Programming (C/C++)</button>
+          <button class="btn btn-secondary btn-sm" id="skillCatBtn-ai" onclick="filterSkillAdminCategory('ai')">AI &amp; Workflows</button>
+          <button class="btn btn-secondary btn-sm" id="skillCatBtn-web" onclick="filterSkillAdminCategory('web')">Web &amp; Frontend</button>
+          <button class="btn btn-secondary btn-sm" id="skillCatBtn-languages" onclick="filterSkillAdminCategory('languages')">Spoken Languages</button>
+          <button class="btn btn-secondary btn-sm" id="skillCatBtn-softSkills" onclick="filterSkillAdminCategory('softSkills')">Soft Skills</button>
+        </div>
+
+        <div id="skillsListContainer" style="display: grid; gap: 0.75rem; margin-bottom: 3rem;"></div>
+
+        <!-- Part B: Industry Experience (Khobora Khobor & Future Roles) -->
+        <div class="panel-header" style="border-top: 1px solid var(--border-color); padding-top: 2rem; margin-bottom: 1.25rem;">
+          <div>
+            <h2 class="panel-title">Industry &amp; Practical Experience</h2>
+            <p class="panel-desc">Manage your professional role at Khobora Khobor or any new experience.</p>
+          </div>
+          <button class="btn btn-primary" onclick="saveExperienceChanges()">Save Experience</button>
         </div>
 
         <form id="expForm" onsubmit="event.preventDefault(); saveExperienceChanges();">
@@ -803,6 +835,7 @@
       renderCertsList();
       populateProfileForm();
       populateExperienceForm();
+      renderSkillsList();
     });
 
     /* ==========================================================================
@@ -1207,6 +1240,7 @@
         renderCertsList();
         populateProfileForm();
         populateExperienceForm();
+        renderSkillsList();
         showToast("Data reset to verified baseline.");
       }
     }

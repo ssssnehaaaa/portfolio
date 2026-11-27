@@ -56,6 +56,10 @@
           <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
 
+        <button class="btn btn-cv btn-sm header-cta download-cv-action" title="Download Live CV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>CV (PDF)</span>
+        </button>
         <a href="#contact" class="btn btn-primary btn-sm header-cta">
           <span>Let's Talk</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -82,6 +86,7 @@
         <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
       </ul>
       <div class="mobile-drawer-footer">
+        <button class="btn btn-cv w-100 download-cv-action" style="margin-bottom: 0.6rem;">📄 Download Dynamic CV (PDF)</button>
         <a href="mailto:farzanasneha161@gmail.com" class="btn btn-primary w-100">Send Direct Email</a>
       </div>
     </div>
@@ -92,10 +97,6 @@
     <section class="hero-section" id="about">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="status-badge">
-            <span class="status-indicator"></span>
-            <span id="heroStatusBadge">Open for AI Engineer Internships &amp; Tech Roles</span>
-          </div>
 
           <h1 class="hero-title">
             Hi, I'm <span class="text-gradient">Farzana Easmin Sneha</span>
@@ -110,6 +111,10 @@
           </p>
 
           <div class="hero-actions">
+            <button id="downloadCvBtn" class="btn btn-cv" title="Auto-generate and download live ATS-friendly CV">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download CV (PDF)</span>
+            </button>
             <a href="#projects" class="btn btn-primary">
               <span>View Projects</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
@@ -201,12 +206,7 @@
                 <span class="console-status" id="consoleStatus">Output ready</span>
               </div>
               <div class="console-body" id="consoleOutput">
-                <div class="console-line prompt"><span class="cmd-symbol">$</span> gcc -O2 -Wall portfolio.c -o portfolio &amp;&amp; ./portfolio</div>
-                <div class="console-line highlight">[Build] Compiled cleanly with zero warnings (0.016s)</div>
                 <div class="console-line">Engineer: Farzana Easmin Sneha</div>
-                <div class="console-line">Campus: Daffodil Int. University</div>
-                <div class="console-line">Focus: AI Workflows, C/C++, Systems</div>
-                <div class="console-line prompt"><span class="cmd-symbol">$</span> <span class="cursor">_</span></div>
               </div>
             </div>
           </div>
@@ -318,7 +318,7 @@
             <h3 class="category-title">Core Systems &amp; Programming</h3>
             <p class="category-desc">Structured, low-level, and object-oriented foundations.</p>
 
-            <div class="skill-pills">
+            <div class="skill-pills" id="skillsCoreList">
               <div class="skill-pill primary-pill">
                 <span class="pill-name">C</span>
                 <span class="pill-detail">Pointers, Memory, Structs</span>
@@ -346,7 +346,7 @@
             <h3 class="category-title">AI &amp; Productivity Tooling</h3>
             <p class="category-desc">Harnessing intelligent systems and workflow pipelines.</p>
 
-            <div class="skill-pills">
+            <div class="skill-pills" id="skillsAiList">
               <div class="skill-pill primary-pill">
                 <span class="pill-name">AI Utilisation</span>
                 <span class="pill-detail">Prompt Engineering &amp; LLMs</span>
@@ -374,7 +374,7 @@
             <h3 class="category-title">Web Development</h3>
             <p class="category-desc">Crafting responsive, clean, and accessible web experiences.</p>
 
-            <div class="skill-pills">
+            <div class="skill-pills" id="skillsWebList">
               <div class="skill-pill">
                 <span class="pill-name">HTML5</span>
                 <span class="pill-detail">Semantic &amp; SEO-ready</span>
@@ -402,7 +402,7 @@
             <h3 class="category-title">Languages &amp; Soft Skills</h3>
             <p class="category-desc">Clear communication and collaborative execution.</p>
 
-            <div class="language-bars">
+            <div class="language-bars" id="skillsLanguagesList">
               <div class="lang-item">
                 <div class="lang-info">
                   <span class="lang-name">Bangla</span>
@@ -420,7 +420,7 @@
               </div>
             </div>
 
-            <div class="soft-skills-tags">
+            <div class="soft-skills-tags" id="softSkillsList">
               <span class="mini-tag">Team Collaboration</span>
               <span class="mini-tag">Analytical Thinking</span>
               <span class="mini-tag">Brand Strategy</span>
@@ -495,7 +495,7 @@
         <div class="section-header">
           <span class="section-tag">Featured Work</span>
           <h2 class="section-title">Projects &amp; Technical Work</h2>
-          <p class="section-subtitle">Real-world applications and systems. Manageable directly from your private Admin Console.</p>
+          <p class="section-subtitle">Real-world applications, AI pipelines, and software systems.</p>
         </div>
 
         <!-- Filter Buttons (Hidden when 0 projects) -->
@@ -667,10 +667,6 @@
           &copy; <span id="currentYear">2026</span> Farzana Easmin Sneha. Handcrafted with modern engineering standards.
         </p>
         <div style="display: flex; align-items: center; gap: 1.25rem;">
-          <a href="admin.html" class="admin-footer-link" title="Open Admin Console">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>Admin Console</span>
-          </a>
           <a href="#top" class="back-to-top" aria-label="Back to Top">
             <span>Back to Top</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
@@ -717,6 +713,7 @@
   <script src="assets/js/portfolio-data.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/render.js"></script>
+  <script src="assets/js/cv-generator.js"></script>
   <script src="assets/js/animations.js"></script>
 </body>
 </html>

@@ -98,7 +98,7 @@
 
     function readStickyTop() { stickyTop = parseFloat(getComputedStyle(stage).top) || 0; }
 
-    // Continuous position 0 … n-1, eased so every certificate "rests" for a moment.
+    // Continuous position 0 … n-1, smoothed with silky hermite interpolation
     function readTarget() {
       var range = wrap.offsetHeight - stage.offsetHeight;
       var top = wrap.getBoundingClientRect().top;
@@ -106,7 +106,8 @@
       var t = p * (n - 1);
       var i = Math.min(Math.floor(t), n - 2);
       var f = t - i;
-      var e = f < 0.5 ? 4 * f * f * f : 1 - Math.pow(-2 * f + 2, 3) / 2;
+      // Smoothstep interpolation (3*f^2 - 2*f^3) ensures zero jank or sharp plateau
+      var e = f * f * (3 - 2 * f);
       return i + e;
     }
 
@@ -150,17 +151,30 @@
       wrap.classList.toggle('cs-started', pos > 0.25);
     }
 
-    function tick() {
+    var lastTime = 0;
+    function tick(now) {
       raf = 0;
+      if (!lastTime) lastTime = now || performance.now();
+      var dt = Math.min(((now || performance.now()) - lastTime) / 1000, 0.05);
+      lastTime = now || performance.now();
       var diff = target - pos;
-      if (Math.abs(diff) < 0.002) pos = target; else pos += diff * 0.16;
+      if (Math.abs(diff) < 0.0005) {
+        pos = target;
+        lastTime = 0;
+      } else {
+        // Frame-rate independent exponential damping for 60/120/144Hz butter-smooth glide
+        pos += diff * (1 - Math.exp(-9.5 * dt));
+      }
       render();
       if (pos !== target) raf = requestAnimationFrame(tick);
     }
 
     function onScroll() {
       target = readTarget();
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!raf) {
+        lastTime = 0;
+        raf = requestAnimationFrame(tick);
+      }
     }
 
     function onResize() { readStickyTop(); onScroll(); }

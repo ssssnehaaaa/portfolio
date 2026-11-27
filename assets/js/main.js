@@ -15,6 +15,7 @@ function initAll() {
   initScrollReveal();
   initSpotlightCards();
   initDynamicYear();
+  initSmoothAnchors();
 }
 
 if (document.readyState === 'loading') {
@@ -173,11 +174,11 @@ function initTerminalSimulator() {
         { text: '<span class="cmd-symbol">$</span> <span class="cursor">_</span>', class: 'prompt' }
       ];
 
-      let delay = 180;
+      let delay = 140;
       lines.forEach((item, index) => {
         setTimeout(() => {
           const div = document.createElement('div');
-          div.className = `console-line ${item.class}`;
+          div.className = `console-line console-pop ${item.class}`;
           div.innerHTML = item.text;
           consoleOutput.appendChild(div);
 
@@ -403,4 +404,39 @@ function initDynamicYear() {
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
   }
+}
+
+/* ==========================================================================
+   12. SILKY SMOOTH ANCHOR SCROLLING
+   ========================================================================== */
+function initSmoothAnchors() {
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const targetId = this.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+      if (targetId === '#top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const targetEl = document.querySelector(targetId);
+      if (targetEl) {
+        e.preventDefault();
+        const headerHeight = 74;
+        const targetTop = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+
+        // Close mobile drawer if open
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        if (mobileDrawer && mobileDrawer.classList.contains('active')) {
+          mobileDrawer.classList.remove('active');
+          if (mobileBtn) {
+            mobileBtn.classList.remove('active');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      }
+    });
+  });
 }

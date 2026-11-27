@@ -51,8 +51,115 @@ function renderDynamicContent() {
     if (dccChip) dccChip.innerHTML = `${data.academics.dcc.gpa.split(' ')[0]}<small>/5.00</small>`;
   }
 
+  renderDynamicSkills(data.skills || null);
+  renderDynamicExperience(data.experience || null);
   renderDynamicProjects(data.projects || []);
   renderDynamicCertificates(data.certificates || []);
+}
+
+
+function renderDynamicSkills(skills) {
+  if (!skills) return;
+
+  // 1. Core Systems & Programming
+  const coreEl = document.getElementById('skillsCoreList');
+  if (coreEl && skills.core && skills.core.length) {
+    coreEl.innerHTML = skills.core.map(s => {
+      const isObj = typeof s === 'object' && s !== null;
+      const name = isObj ? s.name : s;
+      const detail = isObj && s.detail ? s.detail : '';
+      const isPrimary = isObj && s.primary;
+      return `
+        <div class="skill-pill ${isPrimary ? 'primary-pill' : ''}">
+          <span class="pill-name">${escapeHtml(name)}</span>
+          ${detail ? `<span class="pill-detail">${escapeHtml(detail)}</span>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 2. AI & Productivity Tooling
+  const aiEl = document.getElementById('skillsAiList');
+  if (aiEl && skills.ai && skills.ai.length) {
+    aiEl.innerHTML = skills.ai.map(s => {
+      const isObj = typeof s === 'object' && s !== null;
+      const name = isObj ? s.name : s;
+      const detail = isObj && s.detail ? s.detail : '';
+      const isPrimary = isObj && s.primary;
+      return `
+        <div class="skill-pill ${isPrimary ? 'primary-pill' : ''}">
+          <span class="pill-name">${escapeHtml(name)}</span>
+          ${detail ? `<span class="pill-detail">${escapeHtml(detail)}</span>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 3. Web Engineering
+  const webEl = document.getElementById('skillsWebList');
+  if (webEl && skills.web && skills.web.length) {
+    webEl.innerHTML = skills.web.map(s => {
+      const isObj = typeof s === 'object' && s !== null;
+      const name = isObj ? s.name : s;
+      const detail = isObj && s.detail ? s.detail : '';
+      const isPrimary = isObj && s.primary;
+      return `
+        <div class="skill-pill ${isPrimary ? 'primary-pill' : ''}">
+          <span class="pill-name">${escapeHtml(name)}</span>
+          ${detail ? `<span class="pill-detail">${escapeHtml(detail)}</span>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 4. Spoken Languages
+  const langEl = document.getElementById('skillsLanguagesList');
+  if (langEl && skills.languages && skills.languages.length) {
+    langEl.innerHTML = skills.languages.map(l => {
+      const name = typeof l === 'object' ? l.name : l;
+      const level = typeof l === 'object' ? (l.level || 'Fluent') : 'Fluent';
+      const percent = typeof l === 'object' ? (l.percent || 100) : 100;
+      return `
+        <div class="lang-item">
+          <div class="lang-info">
+            <span class="lang-name">${escapeHtml(name)}</span>
+            <span class="lang-level">${escapeHtml(level)}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" data-width="${percent}%" style="width: ${percent}%;"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 5. Soft Skills
+  const softEl = document.getElementById('softSkillsList');
+  if (softEl && skills.softSkills && skills.softSkills.length) {
+    softEl.innerHTML = skills.softSkills.map(s => `
+      <span class="mini-tag">${escapeHtml(s)}</span>
+    `).join('');
+  }
+}
+
+function renderDynamicExperience(exp) {
+  if (!exp) return;
+  const roleEl = document.getElementById('expRoleText');
+  if (roleEl && exp.role) roleEl.textContent = exp.role;
+
+  const compEl = document.getElementById('expCompanyName');
+  if (compEl && exp.company) compEl.textContent = exp.company;
+
+  const linkEl = document.getElementById('expCompanyLink');
+  if (linkEl && exp.url) linkEl.href = exp.url;
+
+  const descEl = document.getElementById('expDescText');
+  if (descEl && exp.desc) descEl.textContent = exp.desc;
+
+  const tagsEl = document.getElementById('expTagsContainer');
+  if (tagsEl && exp.tags && exp.tags.length) {
+    tagsEl.innerHTML = exp.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+  }
 }
 
 function renderDynamicProjects(projects) {
@@ -73,10 +180,6 @@ function renderDynamicProjects(projects) {
           <a href="https://github.com/ssssnehaaaa" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             <span>Follow Progress on GitHub (@ssssnehaaaa)</span>
-          </a>
-          <a href="admin.html" class="btn btn-ghost" title="Manage Projects via Admin Console">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>Add Project (Admin)</span>
           </a>
         </div>
       </div>
