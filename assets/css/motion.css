@@ -1,0 +1,98 @@
+/* ==========================================================================
+   MOTION v2 — smooth scroll, cursor, text-roll hovers, tilt, marquee
+   ========================================================================== */
+
+/* Lenis owns scrolling; native smooth-scroll would fight it */
+html.lenis, html.lenis body { height: auto; }
+html.lenis { scroll-behavior: auto !important; }
+html.lenis-stopped { overflow: hidden; }
+
+/* ---- Hero headline: words rise out of a mask ---- */
+.hero-title .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.hero-title .w > i {
+  display: inline-block; font-style: normal;
+  transform: translateY(110%) rotate(4deg); transform-origin: 0 100%;
+  animation: wRise .9s cubic-bezier(.22, 1, .36, 1) forwards;
+  animation-delay: calc(var(--wi) * 70ms + 150ms);
+}
+@keyframes wRise { to { transform: none; } }
+.hero-subtitle, .hero-description, .hero-actions, .hero-stats {
+  animation: fadeUpM .9s cubic-bezier(.22, 1, .36, 1) both;
+}
+.hero-subtitle { animation-delay: .6s; }
+.hero-description { animation-delay: .72s; }
+.hero-actions { animation-delay: .84s; }
+@keyframes fadeUpM { from { opacity: 0; transform: translateY(22px); } }
+
+/* ---- Text-roll hover (buttons + nav): label slides up, a twin slides in ---- */
+.roll { position: relative; display: inline-block; overflow: hidden; vertical-align: bottom; }
+.roll > span {
+  display: block; transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.roll::after {
+  content: attr(data-t); position: absolute; left: 0; top: 100%; width: 100%;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1); white-space: nowrap;
+}
+a:hover > .roll > span, button:hover > .roll > span, .roll:hover > span { transform: translateY(-100%); }
+a:hover > .roll::after, button:hover > .roll::after, .roll:hover::after { transform: translateY(-100%); }
+
+/* ---- Buttons: a fill sweeps in from the cursor side ---- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: currentColor; opacity: .09;
+  transform: translateY(101%); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1), border-radius .5s;
+}
+.btn:hover::before { transform: none; border-radius: 0; }
+
+/* ---- Nav: underline draws in, others dim ---- */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px;
+  background: var(--accent-primary); transform: scaleX(0); transform-origin: right;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); transform-origin: left; }
+.nav-links:hover .nav-link:not(:hover) { opacity: .45; }
+.nav-link { transition: opacity .3s; }
+
+/* ---- Header hides on scroll down, returns on scroll up ---- */
+.site-header { transition: transform .5s cubic-bezier(.22, 1, .36, 1), box-shadow .3s; }
+.site-header.is-hidden { transform: translateY(-110%); }
+
+/* ---- Cards: 3D tilt + lift (JS sets --rx/--ry) ---- */
+.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px)); transition: transform .35s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+.tilt.is-tilting { transition: transform .08s linear; }
+
+/* ---- Marquee strip ---- */
+.ticker { overflow: hidden; border-block: 1px solid var(--border-subtle, rgba(128, 128, 128, .2)); padding: 1.1rem 0; user-select: none; }
+.ticker-track { display: flex; width: max-content; animation: tick 38s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker span { font: 700 clamp(1.3rem, 3.2vw, 2.4rem)/1 var(--font-mono, monospace); letter-spacing: -.02em; padding: 0 1.4rem; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px var(--text-secondary, #999); transition: color .3s; }
+.ticker span:nth-child(even) { color: var(--accent-primary); -webkit-text-stroke: 0; }
+.ticker span:hover { color: var(--text-primary); }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ---- Custom cursor (fine pointers only) ---- */
+.cur-dot, .cur-ring { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 2000; opacity: 0; transition: opacity .3s; }
+.cur-on .cur-dot, .cur-on .cur-ring { opacity: 1; }
+.cur-dot { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--accent-primary); }
+.cur-ring {
+  width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
+  border: 1.5px solid var(--accent-primary); display: grid; place-items: center;
+  font: 600 .62rem/1 var(--font-mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--bg-primary);
+  transition: width .35s cubic-bezier(.22, 1, .36, 1), height .35s cubic-bezier(.22, 1, .36, 1), margin .35s cubic-bezier(.22, 1, .36, 1), background .3s, opacity .3s;
+}
+.cur-ring.is-link { width: 62px; height: 62px; margin: -31px 0 0 -31px; background: color-mix(in srgb, var(--accent-primary) 18%, transparent); }
+.cur-ring.is-view { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--accent-primary); }
+.cur-ring.is-down { transform: scale(.8); }
+@media (hover: hover) and (pointer: fine) { .cur-on, .cur-on a, .cur-on button { cursor: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .w > i, .hero-subtitle, .hero-description, .hero-actions, .hero-stats { animation: none; transform: none; }
+  .ticker-track { animation: none; }
+}
+
+/* gradient text: each split word paints its own copy of the gradient */
+.text-gradient .w > i { background: linear-gradient(135deg, var(--text-primary) 15%, #F2D388 60%, #A7D2CB 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
