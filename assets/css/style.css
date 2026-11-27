@@ -193,42 +193,20 @@ img {
   padding-right: 1.5rem;
 }
 
-/* Hero Name Gradient & Character-Split Anti-Overlap Protection */
-html body .hero-title .text-gradient {
-  background: linear-gradient(135deg, #fdfaf8 15%, #F2D388 60%, #A7D2CB 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-  display: inline !important;
-  position: static !important;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+/* Hero Name Gradient — Dark Mode vs High-Contrast Light Mode */
+.text-gradient {
+  background: linear-gradient(135deg, #fdfaf8 15%, #F2D388 60%, #A7D2CB 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
 }
 
-html[data-theme="light"] body .hero-title .text-gradient {
-  background: linear-gradient(135deg, #28121d 0%, #874C62 55%, #165e56 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-}
-
-/* Prevent animations.css / motion.css split-letter spans from overlapping or losing gradient */
-html body .hero-title span,
-html body .hero-title .text-gradient span {
-  position: static !important;
-  left: auto !important;
-  top: auto !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  letter-spacing: inherit !important;
-}
-
-html[data-theme="light"] body .hero-title .text-gradient span {
-  background: none !important;
-  -webkit-text-fill-color: #6b2d47 !important;
-  color: #6b2d47 !important;
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(135deg, #28121d 10%, #874C62 55%, #1f635b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .text-emerald {
@@ -580,17 +558,15 @@ html[data-theme="light"] body .hero-title .text-gradient span {
 }
 
 .hero-title {
-  font-size: clamp(1.95rem, 4vw, 3.35rem);
+  font-size: clamp(2.25rem, 4.2vw, 3.4rem);
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   margin-bottom: 1rem;
-  line-height: 1.22;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  line-height: 1.14;
 }
 
 .hero-subtitle {
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   color: var(--text-primary);
   font-weight: 400;
   margin-bottom: 0.9rem;
@@ -1829,7 +1805,7 @@ html[data-theme="light"] body .hero-title .text-gradient span {
 }
 
 /* --------------------------------------------------------------------------
-   MOBILE RESPONSIVENESS (< 992px, < 768px, < 440px)
+   MOBILE RESPONSIVENESS (< 992px, < 768px, < 420px)
    -------------------------------------------------------------------------- */
 @media (max-width: 992px) {
   .hero-grid {
@@ -1847,15 +1823,16 @@ html[data-theme="light"] body .hero-title .text-gradient span {
     display: flex;
   }
 
+  /* Keep compact CV button visible in mobile navbar */
   .header-cv-btn {
-    padding: 0.42rem 0.75rem;
-    font-size: 0.8rem;
+    padding: 0.42rem 0.7rem;
+    font-size: 0.78rem;
     height: 40px;
   }
 
   .container {
-    padding-left: 1.15rem;
-    padding-right: 1.15rem;
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
   }
 
   .section {
@@ -1871,9 +1848,8 @@ html[data-theme="light"] body .hero-title .text-gradient span {
   }
 
   .hero-title {
-    font-size: clamp(1.75rem, 6.2vw, 2.35rem);
-    line-height: 1.22;
-    letter-spacing: -0.025em;
+    font-size: 2.1rem;
+    line-height: 1.18;
   }
 
   .hero-subtitle {
@@ -1885,7 +1861,7 @@ html[data-theme="light"] body .hero-title .text-gradient span {
     margin-bottom: 1.4rem;
   }
 
-  /* Keeps LinkedIn, GitHub, and Copy Email on one balanced row */
+  /* Clean 3-column mobile button bar for LinkedIn, GitHub, Copy Email */
   .hero-actions {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1895,20 +1871,19 @@ html[data-theme="light"] body .hero-title .text-gradient span {
   }
   .hero-actions .btn {
     width: 100%;
-    padding: 0.65rem 0.45rem;
-    font-size: 0.82rem;
+    padding: 0.62rem 0.5rem;
+    font-size: 0.81rem;
     gap: 0.35rem;
   }
   .hero-actions .btn svg {
     width: 14px;
     height: 14px;
-    flex-shrink: 0;
   }
 
   /* Compact Mobile Stats */
   .hero-stats {
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.6rem;
+    gap: 0.55rem;
     padding-top: 1.15rem;
   }
   .stat-number {
@@ -1918,14 +1893,14 @@ html[data-theme="light"] body .hero-title .text-gradient span {
     font-size: 0.75rem;
   }
   .stat-label {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     line-height: 1.25;
   }
 
   /* Mobile Code Terminal */
   .terminal-body {
     padding: 0.85rem 0.85rem 0.45rem;
-    font-size: 0.73rem;
+    font-size: 0.72rem;
   }
   .terminal-console {
     padding: 0.65rem 0.85rem;
@@ -2014,7 +1989,7 @@ html[data-theme="light"] body .hero-title .text-gradient span {
   }
 }
 
-@media (max-width: 440px) {
+@media (max-width: 400px) {
   .hide-xs {
     display: none;
   }
@@ -2023,7 +1998,7 @@ html[data-theme="light"] body .hero-title .text-gradient span {
     gap: 0.5rem;
   }
   .hero-title {
-    font-size: 1.75rem;
+    font-size: 1.85rem;
   }
   .hero-actions {
     grid-template-columns: 1fr;
