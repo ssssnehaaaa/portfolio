@@ -25,22 +25,32 @@
     }, true);
   }
 
-  /* --- Hero headline: split into words --- */
+  /* --- Hero headline: split into words cleanly without overlap --- */
   var h1 = document.querySelector('.hero-title');
-  if (h1 && !reduce) {
+  if (h1 && !reduce && !h1.dataset.motionSplit) {
+    h1.dataset.motionSplit = '1';
     var n = 0;
     (function split(node) {
       [].slice.call(node.childNodes).forEach(function (c) {
         if (c.nodeType === 3) {
           var frag = document.createDocumentFragment();
           c.nodeValue.split(/(\s+)/).forEach(function (part) {
-            if (!part.trim()) { if (part) frag.appendChild(document.createTextNode(' ')); return; }
-            var w = document.createElement('span'), i = document.createElement('i');
-            w.className = 'w'; i.textContent = part; i.style.setProperty('--wi', n++);
-            w.appendChild(i); frag.appendChild(w);
+            if (!part.trim()) {
+              if (part) frag.appendChild(document.createTextNode(' '));
+              return;
+            }
+            var w = document.createElement('span');
+            var i = document.createElement('i');
+            w.className = 'w';
+            i.textContent = part;
+            i.style.setProperty('--wi', n++);
+            w.appendChild(i);
+            frag.appendChild(w);
           });
           node.replaceChild(frag, c);
-        } else if (c.nodeType === 1) split(c);
+        } else if (c.nodeType === 1 && !c.classList.contains('w')) {
+          split(c);
+        }
       });
     })(h1);
   }
