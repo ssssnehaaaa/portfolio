@@ -29,7 +29,7 @@
     if (!data) return '<p>No resume data available.</p>';
 
     const p = data.profile || {};
-    const edu = data.education || {};
+    const edu = data.academics || {};
     const exp = data.experience || {};
     const skills = data.skills || {};
     const projects = data.projects || [];
@@ -98,7 +98,7 @@
           }
           body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            color: #1a1518;
+            color: #000000;
             background: #ffffff;
             font-size: 10pt;
             line-height: 1.45;
@@ -112,7 +112,7 @@
           }
           .cv-header {
             text-align: center;
-            border-bottom: 2px solid #874C62;
+            border-bottom: 2px solid #000000;
             padding-bottom: 12px;
             margin-bottom: 14px;
           }
@@ -120,26 +120,26 @@
             font-size: 21pt;
             font-weight: 800;
             letter-spacing: -0.02em;
-            color: #874C62;
+            color: #000000;
             text-transform: uppercase;
             margin-bottom: 4px;
           }
           .cv-headline {
             font-size: 11pt;
             font-weight: 600;
-            color: #C98474;
+            color: #555555;
             margin-bottom: 6px;
           }
           .cv-contact {
             font-size: 9pt;
-            color: #4a3b43;
+            color: #333333;
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 12px;
           }
           .cv-contact a {
-            color: #1a1518;
+            color: #000000;
             text-decoration: none;
           }
           .cv-section {
@@ -150,8 +150,8 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.05em;
-            color: #874C62;
-            border-bottom: 1px solid #e2d7dc;
+            color: #000000;
+            border-bottom: 1px solid #cccccc;
             padding-bottom: 3px;
             margin-bottom: 8px;
           }
@@ -169,22 +169,22 @@
           .cv-item-title {
             font-weight: 700;
             font-size: 10pt;
-            color: #1a1518;
+            color: #000000;
           }
           .cv-item-date {
             font-size: 9pt;
-            color: #6d5b64;
+            color: #555555;
             font-weight: 500;
           }
           .cv-item-sub {
             font-size: 9.5pt;
-            color: #C98474;
+            color: #555555;
             font-weight: 600;
             margin-bottom: 3px;
           }
           .cv-item-desc {
             font-size: 9.5pt;
-            color: #382c32;
+            color: #222222;
             line-height: 1.4;
           }
           .cv-skills-grid {
@@ -195,19 +195,19 @@
           }
           .cv-skill-label {
             font-weight: 700;
-            color: #6d5b64;
+            color: #555555;
           }
           .cv-skill-val {
-            color: #1a1518;
+            color: #000000;
           }
           .cv-tags {
             font-size: 8.5pt;
-            color: #6d5b64;
+            color: #555555;
             margin-top: 2px;
           }
           .cv-link a {
             font-size: 8.5pt;
-            color: #874C62;
+            color: #000000;
             text-decoration: underline;
           }
           @media print {
@@ -233,7 +233,7 @@
           <!-- Profile Summary -->
           <section class="cv-section">
             <h2 class="cv-section-title">Professional Summary</h2>
-            <p class="cv-item-desc">${esc(p.bio || 'Computer Science undergraduate at Daffodil International University with a strong academic background (HSC Science GPA 5.00/5.00). Focused on Artificial Intelligence, machine learning workflows, and systems programming in C & C++. Experienced in team coordination, digital brand communication, and hackathon project showcasing. Seeking software and AI engineering opportunities.')}</p>
+            <p class="cv-item-desc">${esc(p.bio || p.bioDescription || 'Computer Science undergraduate at Daffodil International University with a strong academic background (HSC Science GPA 5.00/5.00). Focused on Artificial Intelligence, machine learning workflows, and systems programming in C & C++. Experienced in team coordination, digital brand communication, and hackathon project showcasing. Seeking software and AI engineering opportunities.')}</p>
           </section>
 
           <!-- Education -->
